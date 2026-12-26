@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طقم فنجانين سيراميك — نموذج صفحة منتج</title>
+<meta name="description" content="نموذج صفحة منتج لمتجر سيراميك: صورة، سعر، اختيار لون وكمية. تصميم عمر.">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/product.css">
+</head>
+<body>
+<main class="shell">
+<div class="shop-badge-row"><span class="shop-badge">نموذج تصميم · مفيش شراء فعلي</span></div>
+<div class="shop-grid">
+<img class="shop-photo" src="../assets/photos/cups-product.jpg" alt="فنجانا سيراميك، واحد بجليز كريمي وواحد بجليز طيني، على خلفية رملية">
+<div class="shop-detail">
+<p class="shop-eyebrow">طين · سيراميك مصنوع بالإيد</p>
+<h1 class="shop-title">طقم فنجانين سيراميك</h1>
+<p class="shop-price">420 جنيه <span>للطقم</span></p>
+<p class="shop-line">كل فنجان معمول على العجلة لوحده، فالشكل واللون بيختلف شوية من قطعة للتانية.</p>
+<div class="shop-field">
+<span class="shop-label">اللون</span>
+<div class="shop-choices">
+<button type="button" class="shop-choice is-on" data-glaze="cream" aria-pressed="true"><span class="shop-swatch" style="background:#e8ddca"></span>كريمي</button>
+<button type="button" class="shop-choice" data-glaze="clay" aria-pressed="false"><span class="shop-swatch" style="background:#b0603c"></span>طيني</button>
+</div>
+</div>
+<div class="shop-field">
+<span class="shop-label">الكمية</span>
+<div class="shop-qty" dir="ltr">
+<button type="button" id="qty-minus" aria-label="أقل بواحد">−</button>
+<span id="qty">1</span>
+<button type="button" id="qty-plus" aria-label="أكتر بواحد">+</button>
+</div>
+</div>
+<button type="button" class="shop-add" id="add">أضف للسلة</button>
+<p class="shop-note" id="note" role="status">ده نموذج صفحة منتج. مفيش دفع ولا شحن حقيقي.</p>
+</div>
+</div>
+<section class="shop-section">
+<h2 class="shop-label-lg">التفاصيل</h2>
+<ul class="shop-facts">
+<li><span>الخامة</span><b>سيراميك مصنوع بالإيد</b></li>
+<li><span>السعة</span><b>250 مل للفنجان</b></li>
+<li><span>الغسيل</span><b>ينفع في غسالة الأطباق</b></li>
+<li><span>التسليم</span><b>من 3 لـ 5 أيام</b></li>
+</ul>
+</section>
+<p class="page-foot">نموذج تصميم من عمر. المنتج والأسعار للعرض فقط.</p>
+</main>
+<script>
+(function(){
+  var glazes={cream:"كريمي",clay:"طيني"};
+  var glaze="cream", qty=1;
+  var note=document.getElementById("note"), qtyEl=document.getElementById("qty");
+  var defaultNote="ده نموذج صفحة منتج. مفيش دفع ولا شحن حقيقي.";
+  function render(){ qtyEl.textContent=qty; note.textContent=defaultNote; }
+  Array.prototype.forEach.call(document.querySelectorAll(".shop-choice"),function(btn){
+    btn.addEventListener("click",function(){
+      glaze=btn.getAttribute("data-glaze");
+      Array.prototype.forEach.call(document.querySelectorAll(".shop-choice"),function(b){
+        var on=b===btn; b.classList.toggle("is-on",on); b.setAttribute("aria-pressed",on?"true":"false");
+      });
+      render();
+    });
+  });
+  document.getElementById("qty-minus").addEventListener("click",function(){ qty=Math.min(5,Math.max(1,qty-1)); render(); });
+  document.getElementById("qty-plus").addEventListener("click",function(){ qty=Math.min(5,Math.max(1,qty+1)); render(); });
+  document.getElementById("add").addEventListener("click",function(){
+    note.textContent="اتضاف "+qty+" طقم بلون "+glazes[glaze]+". النموذج للعرض بس، مفيش دفع.";
+  });
+})();
+</script>
+</body>
+</html>

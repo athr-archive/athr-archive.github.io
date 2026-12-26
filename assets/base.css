@@ -1,0 +1,29 @@
+@font-face{font-family:"PlexArabic";src:url("fonts/plex-arabic-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"PlexArabic";src:url("fonts/plex-arabic-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{
+--ds-background-1:#ffffff;--ds-background-2:#fdfcfb;
+--ds-foreground-1:#4d3533;
+--ds-foreground-2:rgb(77 53 51 / .7);
+--ds-foreground-3:rgb(77 53 51 / .5);
+--ds-foreground-4:rgb(77 53 51 / .2);
+--ds-foreground-5:rgb(77 53 51 / .05);
+--ds-hairline:rgb(77 53 51 / .1);
+--ds-page:var(--ds-background-2);
+--ds-ink:var(--ds-foreground-1);
+--ds-ink-2:var(--ds-foreground-2);
+--ds-ink-3:var(--ds-foreground-3);
+--ds-ink-4:var(--ds-foreground-4);
+--ds-raised:#f6f2ef;
+--ds-terracotta:#c95f5b;
+--ds-font-display:Georgia,"Iowan Old Style","Times New Roman",serif;
+--pf-arabic:"PlexArabic","IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif;
+--ds-font-text:var(--pf-arabic);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--ds-page);color:var(--ds-ink);font-family:var(--pf-arabic);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%}
+a{color:inherit}
+.shell{max-width:1028px;margin:0 auto;padding:56px 24px 72px}
+@media (min-width:768px){.shell{padding:76px 24px 104px}}
+.page-foot{margin:52px 0 0;font-size:13px;line-height:1.6;color:var(--ds-ink-3)}
