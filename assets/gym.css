@@ -1,0 +1,44 @@
+.gym-badge-row{display:flex;margin:0 0 28px}
+.gym-badge{display:inline-block;padding:6px 12px;border:1px solid var(--ds-hairline);border-radius:999px;font-size:12px;color:var(--ds-ink-3)}
+.gym-hero{margin:0 0 28px}
+.gym-eyebrow{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--ds-terracotta)}
+.gym-title{margin:0;font-size:clamp(40px,9vw,64px);font-weight:600;line-height:1.05;letter-spacing:-.01em;color:var(--ds-ink)}
+.gym-line{margin:18px 0 0;max-width:34ch;font-size:17px;line-height:1.65;color:var(--ds-ink-2)}
+.gym-photo{display:block;margin:0;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.gym-section{margin-top:44px}
+.gym-label{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--ds-ink-3)}
+.gym-menu{margin:16px 0 0;padding:0;list-style:none}
+.gym-menu li{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--ds-hairline)}
+.gym-menu li:first-child{border-top:1px solid var(--ds-hairline)}
+.gym-item{display:flex;flex-direction:column;gap:3px}
+.gym-item b{font-size:15px;font-weight:600;color:var(--ds-ink)}
+.gym-item span{font-size:13px;color:var(--ds-ink-3)}
+.gym-dots{flex:1 1 auto;min-width:12px;align-self:center;border-bottom:1px dotted var(--ds-ink-4)}
+.gym-price{font-size:15px;font-weight:600;white-space:nowrap;color:var(--ds-ink)}
+.gym-plans{display:grid;gap:14px;margin-top:16px}
+.gym-plan{padding:18px;border:1px solid var(--ds-hairline);border-radius:12px;background:var(--ds-raised)}
+.gym-plan.is-best{border-color:var(--ds-ink)}
+.gym-tag{display:inline-block;margin:0 0 10px;padding:3px 9px;border-radius:999px;background:var(--ds-terracotta);color:#fff;font-size:11px;font-weight:600;letter-spacing:.06em}
+.gym-plan h3{margin:0;font-size:14px;font-weight:600;color:var(--ds-ink)}
+.gym-amount{margin:8px 0 0;font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ds-ink)}
+.gym-amount span{font-size:13px;font-weight:400;color:var(--ds-ink-3)}
+.gym-plan p{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--ds-ink-2)}
+.gym-coaches{margin:16px 0 0;padding:0;list-style:none}
+.gym-coach{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--ds-hairline)}
+.gym-coach:first-child{border-top:1px solid var(--ds-hairline)}
+.gym-avatar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ds-hairline);border-radius:50%;background:var(--ds-raised);font-size:15px;font-weight:600;color:var(--ds-ink-3)}
+.gym-coach h3{margin:0;font-size:15px;font-weight:600;color:var(--ds-ink)}
+.gym-role{margin:3px 0 0;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ds-terracotta)}
+.gym-coach p{margin:5px 0 0;font-size:13px;line-height:1.6;color:var(--ds-ink-2)}
+.gym-info{display:grid;gap:28px;margin-top:44px}
+.gym-value{margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--ds-ink)}
+.gym-quiet{color:var(--ds-ink-3);font-size:13px}
+.wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:16px;padding:0 20px;border:0;border-radius:999px;background:var(--ds-ink);color:var(--ds-page);font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.wa-btn:hover{background:#3a2a28}
+.wa-btn svg{flex:0 0 auto;width:20px;height:20px;fill:currentColor}
+.wa-note{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--ds-ink-3)}
+@media (min-width:768px){
+.gym-hero{margin-bottom:32px}
+.gym-plans{grid-template-columns:repeat(3,1fr);gap:18px}
+.gym-info{grid-template-columns:1fr 1fr;gap:40px}
+}
