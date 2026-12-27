@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0f172a">
+<title>LAN112 &middot; امتحان تدريبي &mdash; Critical Thinking</title>
+<style>
+:root{
+  --bg:#0b1220; --card:#121c2e; --card2:#16233a; --line:#22304a;
+  --txt:#e8eefb; --dim:#9fb0cc; --acc:#4f8cff;
+  --ok:#22c55e; --okbg:rgba(34,197,94,.14); --bad:#ef4444; --badbg:rgba(239,68,68,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.55}
+body{padding-bottom:96px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.96);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 14px 8px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:13px;color:var(--dim);letter-spacing:.2px}
+.brand b{color:var(--txt);font-weight:600}
+.stats{font-size:13px;color:var(--dim);white-space:nowrap;display:flex;gap:8px;align-items:center}
+.stats .ok b{color:var(--ok);font-weight:700;font-size:14px}
+.stats .bad b{color:var(--bad);font-weight:700;font-size:14px}
+.stats .sep{opacity:.5}
+.pwrap{height:6px;background:#1b2740;border-radius:99px;margin-top:8px;overflow:hidden}
+#pbar{height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#22c55e);
+  border-radius:99px;transition:width .25s ease}
+.hmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:6px}
+main{padding:14px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.badge{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;
+  background:#1c2b45;color:#a9c2ea;border:1px solid #26395c;margin-bottom:10px}
+.qnum{font-size:12px;color:var(--dim);margin-bottom:6px}
+.qtext{font-size:17px;line-height:1.6;color:#f2f6ff;margin:2px 0 16px}
+.ltr{direction:ltr;text-align:left;unicode-bidi:plaintext}
+.qtext u{text-decoration:underline;text-decoration-color:#8ab4ff;text-underline-offset:3px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+  direction:ltr;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+  border-radius:12px;padding:12px 14px;margin:9px 0;font-size:15.5px;line-height:1.5;
+  cursor:pointer;transition:border-color .15s,background .15s,transform .05s}
+.opt:active{transform:scale(.995)}
+.opt .lt{font-weight:700;color:#9fb0cc;min-width:20px}
+.opt.sel{border-color:#3b82f6}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .lt{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .lt{color:var(--bad)}
+.opt[disabled]{cursor:default;opacity:1}
+.fb{margin-top:14px;padding:11px 13px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid rgba(34,197,94,.5);color:#b8f5cd}
+.fb.bad{background:var(--badbg);border:1px solid rgba(239,68,68,.5);color:#ffc9c9}
+.fb .k{font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(11,18,32,.97);
+  backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.nrow{display:flex;gap:10px;max-width:760px;margin:0 auto}
+button.nb{flex:1;padding:13px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card2);color:var(--txt);font-size:15px;font-weight:600;cursor:pointer}
+button.nb:disabled{opacity:.4}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+button.ghost{background:transparent}
+.screen{max-width:760px;margin:0 auto}
+.big{font-size:44px;font-weight:800;letter-spacing:-1px}
+.sub{color:var(--dim);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat .v{font-size:22px;font-weight:700}
+.stat .l{font-size:12px;color:var(--dim)}
+.wl{margin-top:16px}
+.wl h3{font-size:15px;margin:0 0 8px}
+.wi{background:var(--card2);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;margin:8px 0;font-size:14px}
+.wi .qn{font-size:12px;color:var(--dim);margin-bottom:4px}
+.wi .ans{color:#9ae6b4;direction:ltr;text-align:left}
+.hint{font-size:13px;color:var(--dim);margin-top:8px}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="hrow">
+    <div class="brand"><b>LAN112</b> &middot; Critical Thinking</div>
+    <div class="stats"><span class="ok"><b id="okc">0</b> صح</span><span class="sep">&middot;</span><span class="bad"><b id="badc">0</b> غلط</span></div>
+  </div>
+  <div class="pwrap"><div id="pbar"></div></div>
+  <div class="hmeta"><span id="left">لسه مابدأتش</span><span dir="ltr" id="pct">0%</span></div>
+</header>
+<main id="app"></main>
+<nav id="nav"><div class="nrow" id="nrow"></div></nav>
+<script>
+const Q = [{"s":1,"n":1,"q":"Addressing the jury, Lincoln said: \"Gentlemen, you must be careful and not permit yourselves to be overcome by the eloquence of counsel for the defense. Judge Logan, know, is an effective lawyer. I have met him too often to doubt that; but shrewd and careful though he be, still he is sometimes wrong. Since this trial has begun, I have discovered that, with all his caution and fastidiousness, he hasn't knowledge enough to put his shirt on right.\" The general laugh which followed destroyed the effect of Logan's eloquence over the jury-the very point at which Lincoln aimed. This is an example of ....","o":["irrelevancy","relevancy","clarity","accuracy"],"a":0},{"s":1,"n":2,"q":"An argument is composed of ....","o":["one or two premises","only one premise and a conclusion","one or more premises and a conclusion","only two premises and two conclusions"],"a":2},{"s":1,"n":3,"q":"A/an ... is a group of statements, one or more of which are intended to prove or support another statement.","o":["Assumption","argument","conclusion","premise"],"a":1},{"s":1,"n":4,"q":"All are statements except ....","o":["Red is a color.","Canada is in South America.","Abortion is morally wrong.","Welcome to NMU"],"a":3},{"s":1,"n":5,"q":"'Alyssa, you should quit smoking. Don't you realize how bad that is for your health?' is a ....","o":["statement","rhetorical question","question","statement and rhetorical question"],"a":3},{"s":1,"n":6,"q":". . . . . . . . . . .. is/are statement(s).","o":["Capital punishment is wrong.","What do you say we stop at the next rest stop?","Great!","open the door"],"a":0},{"s":1,"n":7,"q":"'Therefore, thus, hence, consequently, so, accordingly' are .... Indicators.","o":["assumption","argument","conclusion","premise"],"a":2},{"s":1,"n":8,"q":".... is a conclusion indicator.","o":["since","because","given that","consequently"],"a":3},{"s":1,"n":9,"q":"<u>Science is based on experiment, on a willingness to challenge old dogma, on an openness to see the universe as it really is.</u> Accordingly, science sometimes requires courage-at the very least the courage to question the conventional wisdom. The underlined part is a/an ...","o":["assumption","argument","conclusion","premise"],"a":3},{"s":1,"n":10,"q":"<u>Shop at the farmer's market.</u> You'll begin to eat food (fruits and vegetables) in season, when they are at the peak of their nutritional value and flavor, and you'll cook, because you won't find anything processed or microwavable. You'll also be supporting farmers in your community, helping defend the countryside from sprawl, saving oil by eating food produced nearby, and teaching your children that a carrot is a root, not a machine-lathed orange bullet that comes in a plastic bag. The underlined part is a/an ...","o":["assumption","argument","conclusion","premise"],"a":2},{"s":1,"n":11,"q":"Examples of non-argumentative discourse are all except .","o":["Reports","unsupported assertions","illustrations","scientific research"],"a":3},{"s":1,"n":12,"q":"\"All humans are mortal.\nSocrates is human.\nTherefore, Socrates is mortal.\" This is an example of ..... argument","o":["deductive","inductive","false","weak"],"a":0},{"s":1,"n":13,"q":"The difference between deduction and induction is that deduction moves from general premises to particular conclusions, whereas induction moves from particular premises to general conclusions. ~ \" This is ....","o":["completely true","completely false","misconception","fully accepted"],"a":2},{"s":1,"n":14,"q":"\"If the premises are true, then the conclusion is probably true\" This sentence describes ... argument.","o":["deductive","inductive","false","none"],"a":1},{"s":1,"n":15,"q":"\"If the premises are true, then the conclusion must be true.\" This sentence describes ... argument.","o":["deductive","inductive","false","true"],"a":0},{"s":1,"n":16,"q":"All are example(s) of tests that could tell whether an argument should be regarded as deductive or inductive, except ....","o":["indicator word test","the strict necessity test","the common pattern test","TOEFL test"],"a":3},{"s":1,"n":17,"q":"All dogs are animals.\nLassie is an animal.\nTherefore, Lassie is a dog. This is an example of ... argument.","o":["valid deductive","invalid deductive","strong inductive","weak inductive"],"a":1},{"s":1,"n":18,"q":"All pigs are sheep.\nAll sheep are goats.\nTherefore, all pigs are goats. This is an example of a/an... argument.","o":["valid sound deductive","valid unsound deductive","strong cogent inductive","uncogent inductive"],"a":1},{"s":1,"n":19,"q":"It tends to be cold in Alaska in January. So, probably it will be cold in Alaska next January. This is a an .... argument.","o":["valid sound deductive","valid unsound deductive","strong cogent inductive","uncogent inductive"],"a":2},{"s":1,"n":20,"q":"Harvard University has been a leading American university for many years. Therefore, probably Harvard University will be a leading American university ten years from now. This is a/an .... argument.","o":["valid sound deductive","valid unsound deductive","strong cogent inductive","uncogent inductive"],"a":2},{"s":1,"n":21,"q":"John F. Kennedy was a Democratic president, and he cheated on his wife. Bill Clinton was a Democratic president, and he cheated on his wife. I suppose all Democratic presidents have cheated on their wives. This is a/an .... argument.","o":["valid sound deductive","valid unsound deductive","strong cogent inductive","uncogent inductive"],"a":3},{"s":1,"n":22,"q":"Exercise is good for the vast majority of people. Therefore, it would be good for my ninety-five-year-old grandfather to run in next year's Boston Marathon. This is a/an.... argument.","o":["valid deductive","invalid deductive","strong inductive","weak inductive"],"a":3},{"s":1,"n":23,"q":"According to the Cambridge Dictionary of Philosophy, philosopher William James was born in New York City in 1842. So, William James was born in New York City in 1842. This is a/an .... argument.","o":["weak inductive","strong inductive","valid deductive","invalid deductive"],"a":2},{"s":1,"n":24,"q":"Nearly all U.S. presidents were born before 1925. It stands to reason, therefore, that the next U.S. president will have been born before 1925. This is a/an .... argument.","o":["weak inductive","strong inductive","valid deductive","invalid deductive"],"a":0},{"s":1,"n":25,"q":"Good critical thinkers are careful to","o":["avoid vague language","define terms","aware of the manipulations of language","all the mentioned"],"a":3},{"s":1,"n":26,"q":"If a word is defined as it is generally used, so the writer is using a .... definition.","o":["Lexical","persuasive","stipulative","precising"],"a":0},{"s":1,"n":27,"q":"If a vague word is given a clearer accurate meaning, so the writer is using a .... definition.","o":["Lexical","persuasive","stipulative","precising"],"a":3},{"s":1,"n":28,"q":"In enumerative definition, a writer gives examples by","o":["pointing to the object being defined","listing members of the class","indicating what subclasses the word contains","pictures"],"a":1},{"s":1,"n":29,"q":".... are mild or evasive words that take the place of harsh, negative words.","o":["Euphemisms","Vague words","Ambiguous words","Over-general words"],"a":0},{"s":1,"n":30,"q":"\"I'm sorry your uncle has passed on,\" is an example of ....","o":["Euphemisms","Vague words","Ambiguous words","Over-general words"],"a":0},{"s":1,"n":31,"q":"Using Native-American in place of Indian is seen by some people as an example of","o":["political correctness only","euphemisms only","euphemisms and political correctness","ambiguity"],"a":2},{"s":1,"n":32,"q":"When an arguer rejects a person's argument or claim by attacking the person's character rather than the person's argument or claim, this is ....","o":["ad hominem","Attacking the motive","Straw man","Red herring"],"a":0},{"s":1,"n":33,"q":"Begging the question is a logical fallacy that ....","o":["An arguer misrepresents another person's position to make it easier to attack.","An arguer uses a key word in an argument in two ( or more) different senses.","An arguer states or assumes as a premise the very thing he is seeking to prove as a conclusion.","An arguer threatens harm to a reader or listener and this threat is irrelevant to the truth of the arguer's conclusion"],"a":2},{"s":1,"n":34,"q":"\"All the popular, cool kids at Westmont Middle School wear Mohawk haircuts. Therefore, you should, too.\" This is an example of which logical fallacies of the following?","o":["ad hominem","Attacking the motive","Bandwagon argument","Scare tactic"],"a":2},{"s":1,"n":35,"q":"\"Officer, I know I was going 80 miles per hour in a 15-mile-an-hour school zone, but I don't deserve a speeding ticket. I've had a really tough week. Yesterday I got fired from my job.\" This is an example of which logical fallacy of the following?","o":["ad hominem","Appeal to pity","Two wrongs make a right","Scare tactic"],"a":1},{"s":1,"n":36,"q":"\"I admit we plied Olympic officials with booze, free ski vacations, and millions of dollars in outright bribes to be selected as the site of the next Winter Olympics. But everybody does it. That's the way the process works. Therefore, paying those bribes wasn't really wrong.\" is an example of ....","o":["Begging the question","Appeal to pity","Two wrongs make a right","Scare tactic"],"a":2},{"s":1,"n":37,"q":"\"Watch your spelling. Writters who mispele a lott of words are propperly reguarded as iliterate.\". This sentence implies ...","o":["practical consistency","practical inconsistency","logical consistency","logical inconsistency"],"a":1},{"s":1,"n":38,"q":"To think critically, we need ...","o":["accurate and well-supported beliefs","to be able to go from accurate and well-supported beliefs to conclusions that logically follow from them","conclusions","premises"],"a":1},{"s":1,"n":39,"q":"Our thinking is fair when we are all except...","o":["open-minded","impartial","free of distorting biases and preconception","socio-centric"],"a":3},{"s":1,"n":40,"q":"To resist unfamiliar ideas, prejudge issues, and stereotype outsiders are all related to","o":["fairness","completeness","relevance","consistency"],"a":0},{"s":1,"n":41,"q":"While he was working in a private company, Kareem found that all the adults knew little or nothing about computers and he felt very knowledgeable talking to them and unknowingly got a bit condescending. He was introduced to a gentleman who was around 65 years of age and he assumed that the gentleman knew nothing about computers and Kareem started talking to him like he knew nothing about the subject. This is an example of .....","o":["stereotyping","peer- pressure","Lack of relevant background information","Poor reading skills"],"a":0},{"s":1,"n":42,"q":"Deductive arguments try to prove their conclusions with ..... logic.","o":["rigorous","probable","likely","probable and likely"],"a":0},{"s":1,"n":43,"q":"If the president lives in the White House, then he lives in Washington, D.C.\nThe president does live in the White House.\nSo, the president lives in Washington, D.C. This is an example of ...","o":["deductive thinking","inductive thinking","stereotyping","relativism"],"a":0},{"s":1,"n":44,"q":"You can refine your research by using","o":["subject headings","descriptors","key words, descriptors and subject headings","keywords"],"a":2},{"s":1,"n":45,"q":"The kinds of source material are ...","o":["informational and theoretical","directional and theoretical","informational and directional","content and theoretical"],"a":2},{"s":1,"n":46,"q":"Informational material includes","o":["indexes","card catalogs","bibliographies","encyclopedias"],"a":3},{"s":1,"n":47,"q":"Directional materials include ...","o":["indexes","newspapers","journals","magazines"],"a":0},{"s":1,"n":48,"q":"Bibliographical notes include ...","o":["summaries","paraphrases","quotations","author's name"],"a":3},{"s":1,"n":49,"q":"Content notes include","o":["summaries","place of publication","page numbers","book title"],"a":0},{"s":1,"n":50,"q":"To take the creations-thoughts, words, writings, inventions, charts, or tables-of another person, whether those creations have been published or not, and to pass them off as one's own creations is called...","o":["Plagiarism","Acknowledgement","Summary","Academic honesty"],"a":0},{"s":1,"n":51,"q":"All the following are examples of plagiarism, except. ..","o":["Martin Luther King Jr. plagiarized portions of his doctoral dissertation and used borrowed phrases in his iconic \"I Have a Dream\" speech.","Alex Haley faced a lawsuit for allegedly copying passages from another novel into his book, \"Roots\".","An Ohio University student was expelled for plagiarizing a paper from a University of Virginia program.","Taking a whole quotation from Zewail's dissertation, mentioning his name and his dissertation title in the 'Works Cited'."],"a":3},{"s":1,"n":52,"q":"It's hard to take your claims seriously because you spend your days playing video games' is an example of .. fallacy.'","o":["ad hominem","look who's talking","the bandwagon","the straw man"],"a":0},{"s":1,"n":53,"q":"Imagine you're in a discussion about your favorite sport. You argue that it's a sport with a lot of strategy. Your friend, however, says, \"So you're saying that other sports have no strategy?\" This is a classic example of a ... fallacy","o":["ad hominem","straw man","bandwagon","look who's talking"],"a":1},{"s":1,"n":54,"q":"\"Mike must belong to the Bartenders and Beverage Union Local 165, since almost every Los Vegas bartender does.\" is .... reasoning","o":["convergent","Deductive","Inductive","critical"],"a":2},{"s":1,"n":55,"q":"\"All bears are mammals; all mammals have kidneys; therefore, all bears have kidneys.\" is an example of....","o":["Deductive","Inductive","critical","convergent"],"a":0},{"s":1,"n":56,"q":"The word 'heat' comes from the Middle English word 'hete', which in turn came from the German word 'hitze', meaning hot. This is an example of .... definition.","o":["Synonymous","persuasive","etymological","lexical"],"a":2},{"s":1,"n":57,"q":"\"All my friends are doing a low-carb diet. That must be the only way to lose weight\". This is an example of ... fallacy.","o":["Appeal to pity","appeal to authority","ad hominem","bandwagon"],"a":3},{"s":1,"n":58,"q":"Ad Hominem applies to which of the following?.\"","o":["\"No one has proven that aliens exist, so they must not be real","Person A says, \"We should have stricter regulations on pollution.\" Person B responds, \"Person A wants to shut down all factories and put everyone out of work.\"","In a debate about climate change, one participant says, \"You can't trust her argument about global warming; she's not even a scientist.\"","\"Everyone is buying the latest smartphone; it must be the best one on the market.\""],"a":2},{"s":1,"n":59,"q":"Red Herring applies to which of the following?.\"","o":["\"A celebrity endorses this diet, so it must be effective.\"","\"Why worry about climate change when we have so many homeless people in our city?\"","\"My two friends who are doctors are bad at giving advice. Therefore, all doctors give bad advice","\"After the new mayor took office, crime rates went up. Therefore, the new mayor caused the increase in crime"],"a":1},{"s":1,"n":60,"q":"When a member advocates for a schedule that fits him best rather than taking the other group members into account to ensure the project's ultimate success, he is practicing ..","o":["stereotyping","ego-centrism","socio-centrism","superstition"],"a":1},{"s":1,"n":61,"q":"If the job you are applying for requires you to think critically, you have to do all the following except. ..","o":["follow evidence","be inquisitive","conform to the group","know about metacognition"],"a":2},{"s":1,"n":62,"q":"Increasingly, employers are looking more for ...","o":["employees with only high specialized career skills","employees with good thinking and communication skills","employees with high scores in college","employees who strictly follow rules"],"a":1},{"s":1,"n":63,"q":"Critical thinking helps freeing us from the unexamined assumptions of our upbringing by letting us ask ...","o":["who am I?","This is what I've been taught, but is it true?","Is this person feels the same way I do?","What precisely is the problem?"],"a":1},{"s":1,"n":64,"q":"Selective memory is a/an ... of critical thinking.","o":["standard","barrier","assumption","skill"],"a":1},{"s":1,"n":65,"q":"Stereotyping is one kind of ....","o":["skills","standards","unwarranted assumptions","warranted assumptions"],"a":2},{"s":1,"n":66,"q":"The first step in the problem-solving process is:","o":["Evaluating results","Identifying the problem","Choosing alternatives","Implementing the solution"],"a":1},{"s":1,"n":67,"q":"A \"problem\" is best defined as:","o":["A gap between the current state and the desired state","A prediction about future events","A completed task","A routine activity"],"a":0},{"s":1,"n":68,"q":"Brainstorming is mainly used to ..","o":["Create budgets","Implement decisions","Evaluate solutions","Generate a large number of ideas"],"a":3},{"s":1,"n":69,"q":"Which decision-making style relies on logic and analysis?","o":["Rational","Spontaneous","Avoidant","Intuitive"],"a":0},{"s":1,"n":70,"q":"The \"root cause\" is","o":["A random issue","The quickest explanation","The underlying reason why the problem occurs","A temporary symptom"],"a":2},{"s":1,"n":71,"q":"The 5 Whys technique helps to:","o":["Create more solutions","Plan implementation","Identify root causes","Evaluate employees"],"a":2},{"s":1,"n":72,"q":"SWOT analysis evaluates:","o":["Strengths, Weaknesses, Opportunities, Threats","Speed, Work, Options, Trends","Safety, Workload, Operations, Timing","Steps, Workforce, Outputs, Tests"],"a":0},{"s":1,"n":73,"q":"The final step in problem solving is:","o":["Evaluating results","Defining constraints","Brainstorming","Selecting options"],"a":0},{"s":1,"n":74,"q":"The tool that maps causes and effects is:","o":["Pareto chart","Histogram","Gantt chart","Fishbone (Ishikawa) diagram"],"a":3},{"s":1,"n":75,"q":"Cost-benefit analysis helps to:","o":["Increase team size","Compare advantages and disadvantages of each option","Reduce creativity","Avoid decision making"],"a":1},{"s":1,"n":76,"q":"Considering alternative explanations is a critical part of structured thinking because ...","o":["it prevents us from accepting the first interpretation that comes to mind.","it assumes that an initial conclusion is correct.","it increases the influence of cognitive biases such as confirmation bias.","it pushes us to notice only information that supports what we already believe."],"a":0},{"s":1,"n":77,"q":"Which trait involves admitting what you do not know and avoiding deception?","o":["Open-mindedness","Intellectual courage","Fair-mindedness","Intellectual honesty"],"a":3},{"s":1,"n":78,"q":"A person who carefully listens to opposing views and considers them demonstrates:","o":["Intellectual perseverance","Open-mindedness","Intellectual courage","Fair-mindedness"],"a":1},{"s":1,"n":79,"q":"Evaluating all arguments equally based on evidence rather than personal bias is known as:","o":["Fair-mindedness","Intellectual honesty","Intellectual perseverance","Open-mindedness"],"a":0},{"s":1,"n":80,"q":"Speaking up against a widely accepted idea despite fear of criticism shows:","o":["Fair-mindedness","Intellectual honesty","Intellectual courage","Open-mindedness"],"a":2},{"s":1,"n":81,"q":"Continuing to work through a difficult problem despite frustration reflects:","o":["Intellectual perseverance","Intellectual courage","Fair-mindedness","Open-mindedness"],"a":0},{"s":2,"n":1,"q":"In critical thinking an assumption is simply a claim defended with reasons.","o":["True","False"],"a":1},{"s":2,"n":2,"q":"Premises are statements in an argument offered as evidence or reasons why we should accept another statement.","o":["True","False"],"a":0},{"s":2,"n":3,"q":"'I feel a slight twinge in my left knee' is a statement.","o":["True","False"],"a":0},{"s":2,"n":4,"q":"The underlined part in 'How can anyone in his right mind criticize the state police for the speed traps? <u>If you're not speeding, you don't have to worry about them.</u> It could save your life if some other speeder is stopped.' is a conclusion.","o":["True","False"],"a":1},{"s":2,"n":5,"q":"'If it rains, then the picnic will be canceled.' is a typical argumentative statement.","o":["True","False"],"a":1},{"s":2,"n":6,"q":"'Tradition and folklore contain a large number of fallacious beliefs. For example, many widespread and popular beliefs such as \"Don't swim for an hour after eating,\" \"You should rub snow on frost bite,\" \"Reading in the dark will ruin your eyes,\" \"You can catch cold from being chilled,\" and \"The more you cut your hair, the faster it will grow\" are not true.' This passage does not contain an argument.","o":["True","False"],"a":0},{"s":2,"n":7,"q":"Arguments are deductive when their premises are intended to provide this kind of rigorous, airtight logical support for their conclusions.","o":["True","False"],"a":0},{"s":2,"n":8,"q":"Hypothetical syllogism and categorical syllogism are patterns of inductive reasoning.","o":["True","False"],"a":1},{"s":2,"n":9,"q":"Argument by elimination and argument based on mathematics are patterns of deductive reasoning","o":["True","False"],"a":0},{"s":2,"n":10,"q":"Predictive arguments and arguments from authority are patterns of inductive reasoning.","o":["True","False"],"a":0},{"s":2,"n":11,"q":"Causal argument, statistical argument and argument from analogy are all patterns of deductive reasoning","o":["True","False"],"a":1},{"s":2,"n":12,"q":"A valid deductive argument is an argument in which it is impossible for all the premises to be true and the conclusion false.","o":["True","False"],"a":0},{"s":2,"n":13,"q":"In logic, valid means \"good\" or \"true","o":["True","False"],"a":1},{"s":2,"n":14,"q":"Deductive argument can be \"mostly valid\" or \"almost valid.\"","o":["True","False"],"a":1},{"s":2,"n":15,"q":"A sound deductive argument both is valid and has all true premises","o":["True","False"],"a":0},{"s":2,"n":16,"q":"An unsound deductive argument either is invalid or has at least one false premise, or both.","o":["True","False"],"a":0},{"s":2,"n":17,"q":"A Cogent argument is a deductive argument that both is strong and has all true premises","o":["True","False"],"a":1},{"s":2,"n":18,"q":"Weak argument is an inductive argument in which the conclusion does not follow probably from the premises-that is, an inductive argument in which it is unlikely that if its premises are true, its conclusion is also true.","o":["True","False"],"a":0},{"s":2,"n":19,"q":"'If Flipper is a dolphin, then Flipper is a mammal. Flipper is a dolphin. So, Flipper is a mammal' is a valid deductive argument","o":["True","False"],"a":0},{"s":2,"n":20,"q":"'If Bigfoot is human, then Bigfoot has a heart. Bigfoot is not human. So, Bigfoot doesn't have a heart.' is an invalid deductive argument.","o":["True","False"],"a":0},{"s":2,"n":21,"q":"Your mother can't be a professional race car driver. Only men are professional race car drivers, and your mother, obviously, is not a man. This is an invalid deductive argument.","o":["True","False"],"a":1},{"s":2,"n":22,"q":"Overgenerality occurs when language is too broad and unspecific.","o":["True","False"],"a":0},{"s":2,"n":23,"q":"Vague words have two or more distinct meanings in a particular context, making it difficult if not impossible for the reader or listener to decide which is intended.","o":["True","False"],"a":1},{"s":2,"n":24,"q":"Good thinkers should be aware of the fact that emotional responses trick us out of our attention and skepticism.","o":["True","False"],"a":0},{"s":2,"n":25,"q":"Etymological definitions give a word's history, whereas synonymous definitions provide more-familiar equivalent terms.","o":["True","False"],"a":0},{"s":2,"n":26,"q":"General Motors instituted a \"career transition program\"; Wal-Mart began a \"normal payroll adjustment\" as euphemisms for firing employees.","o":["True","False"],"a":0},{"s":2,"n":27,"q":"A logical fallacy is an argument that contains a mistake in reasoning.","o":["True","False"],"a":0},{"s":2,"n":28,"q":"Fallacies of insufficient evidence are arguments in which the premises are logically irrelevant to the conclusion.","o":["True","False"],"a":1},{"s":2,"n":29,"q":"Fallacies of relevance are arguments in which the premises, though logically relevant to the conclusion, fail to provide sufficient evidence for the conclusion.","o":["True","False"],"a":1},{"s":2,"n":30,"q":"Look who's talking (tu quoque) is a logical fallacy in which an arguer rejects another person's argument or claim because that person is a hypocrite.","o":["True","False"],"a":0},{"s":2,"n":31,"q":"Ad Hominem is a logical fallacy in which an arguer rejects another person's argument or claim because that person is a hypocrite.","o":["True","False"],"a":1},{"s":2,"n":32,"q":"\"Jim Gibson has argued that we need to build a new middle school. But Gibson is the owner of Gibson's Construction Company. He'll make a fortune if his company is picked to build the new school. Obviously, Gibson's argument is a lot of self-serving baloney.\" This is an example of a logical fallacy called Attacking the motive.","o":["True","False"],"a":0},{"s":2,"n":33,"q":"Ambiguity can also occur because of faulty sentence structure.","o":["True","False"],"a":0},{"s":2,"n":34,"q":"The Oxford English Dictionary defines critical thinking as \"the subjective, haphazard, and irrational analysis and evaluation of evidence in order to form a judgement on a subject, issue, etc.\"","o":["True","False"],"a":1},{"s":2,"n":35,"q":"Because divergent thinking is less limited, it produces stronger creative concepts than convergent thinking would on its own.","o":["True","False"],"a":0},{"s":2,"n":36,"q":"Critical thinking is the general term given to a wide range of cognitive skills and intellectual dispositions needed to effectively identify, analyze, and evaluate arguments and truth claims.","o":["True","False"],"a":0},{"s":2,"n":37,"q":"Clarity is a mere embellishment of the intellect.","o":["True","False"],"a":1},{"s":2,"n":38,"q":"Accuracy evaluates how close you are to the true value of the measurement, while precision shows how close the measured values are to one another.","o":["True","False"],"a":0},{"s":2,"n":39,"q":"\"Garbage in, garbage out.\", applied to critical thinking, means no matter how brilliant you may be, you're almost guaranteed to make bad decisions if your decisions are based on false information.","o":["True","False"],"a":0},{"s":2,"n":40,"q":"A favorite debaters' trick is to try to distract an audience's attention by raising an irrelevant issue.","o":["True","False"],"a":0},{"s":2,"n":41,"q":"Critical thinking helps us become aware of conscious practical inconsistencies, allowing us to deal with them on an unconscious and rational basis.","o":["True","False"],"a":1},{"s":2,"n":42,"q":"\"There is a difference between knowing the path and walking the path.\" This quotation is much related to the standard of consistency.","o":["True","False"],"a":0},{"s":2,"n":43,"q":"The benefit of critical thinking is restricted to the workplace.","o":["True","False"],"a":1},{"s":2,"n":44,"q":"If the conclusion follows necessarily from the premises, the resulting reasoning is inductive.","o":["True","False"],"a":1},{"s":2,"n":45,"q":"\"What time is it? \" is a statement.","o":["True","False"],"a":1},{"s":2,"n":46,"q":"If a politician convincingly argues that her commitment to the environment is above reproach, but simple research into her voting record on bills affecting clean water and air may suggest otherwise, this is an example of logical inconsistency.","o":["True","False"],"a":1},{"s":2,"n":47,"q":"Research is merely gathering and repeating everything you can find on a given topic","o":["True","False"],"a":1},{"s":2,"n":48,"q":"Subject headings are controlled lists of terms or phrases used to describe the subjects of items. They facilitate access to resources by subject, as they define a set of additional topics included in an item, in contrast to classification, which deals only with the main subject","o":["True","False"],"a":0},{"s":2,"n":49,"q":"Taking notes on what you have read, especially when researching a topic, means writing each and every word from the source.","o":["True","False"],"a":1},{"s":2,"n":50,"q":"Whereas a paraphrase condenses an entire argument or article, a summary restates a passage in different words","o":["True","False"],"a":1},{"s":2,"n":51,"q":"One method for ensuring that your paper is your own is to write the argument first without sources and then to plug in your sources where needed.","o":["True","False"],"a":0},{"s":2,"n":52,"q":"Paraphrasing material from sources does not require proper citation or the use of quotation marks.","o":["True","False"],"a":1},{"s":2,"n":53,"q":"Facts and the writer's opinions in a certain work are the same.","o":["True","False"],"a":1},{"s":2,"n":54,"q":"A straw man fallacy occurs when someone misrepresents or oversimplifies another person's argument to make it easier to attack the opposing position.","o":["True","False"],"a":0},{"s":2,"n":55,"q":"An uncritical thinker always reasons logically and draw appropriate conclusions from evidence and data.","o":["True","False"],"a":1},{"s":2,"n":56,"q":"Any kind ot sentences can be a statement.","o":["True","False"],"a":1},{"s":2,"n":57,"q":"\"Insert tab A into slot B.\" is very likely to be a statement.","o":["True","False"],"a":1},{"s":2,"n":58,"q":"\"Open the door\" is a not a statement because it is a greeting.","o":["True","False"],"a":1},{"s":2,"n":59,"q":"Imperative sentences are statements if they are intended as orders, suggestions, proposals, or exhortations","o":["True","False"],"a":1},{"s":2,"n":60,"q":"Imperative sentences are statements if they are intended as pieces of advice or value judgments about what someone ought or ought not to do.","o":["True","False"],"a":0},{"s":2,"n":61,"q":"\"Titanic sank because it struck an iceberg.\" is non-argumentative because it is an explanation.","o":["True","False"],"a":0},{"s":2,"n":62,"q":"\"Neptune is blue because its atmosphere contains methane.\" is non-argumentative.","o":["True","False"],"a":0},{"s":2,"n":63,"q":"\"It's cloudy today, so there's a high probability that it will rain today.\" is a deductive argument while \"All dogs have ears; golden retrievers are dogs, therefore they have ears.\" is inductive.","o":["True","False"],"a":1},{"s":2,"n":64,"q":"Someone telling their boss that they do not deserve to be fired for being late all the time, citing as evidence that their children will go hungry if they lose the job is an example of the logical fallacy 'an appeal to pity'.","o":["True","False"],"a":0},{"s":2,"n":65,"q":"Critical thinking is about being critical by finding flaws in others' claims.","o":["True","False"],"a":1},{"s":2,"n":66,"q":"Critical thinking is more about learning and memorizing than assessing and evaluating arguments.","o":["True","False"],"a":1},{"s":2,"n":67,"q":"Convergent thinking and divergent thinking are two cognitive approaches from which we can approach critical thinking.","o":["True","False"],"a":0},{"s":2,"n":68,"q":"Stereotypical conceptions are often misleading.","o":["True","False"],"a":0},{"s":2,"n":69,"q":"When we stereotype, we assume that individual people have all been stamped from one plate, so all politicians are alike, or Muslims, or African Americans, professors, women, and so forth.","o":["True","False"],"a":0},{"s":2,"n":70,"q":"Stereotyping is a kind of hasty generalization.","o":["True","False"],"a":0},{"s":2,"n":71,"q":"1] Creative problem solving requires combining imagination with analytical thinking.","o":["True","False"],"a":0},{"s":2,"n":72,"q":"A short-term decision focused on immediate issues is strategic decision.","o":["True","False"],"a":1},{"s":2,"n":73,"q":"Intuitive decision making involves statistical probability.","o":["True","False"],"a":1},{"s":2,"n":74,"q":"A barrier to effective decision making is open-mindedness.","o":["True","False"],"a":1},{"s":2,"n":75,"q":"Decision matrices are useful for choosing between multiple alternatives.","o":["True","False"],"a":0},{"s":2,"n":76,"q":"Group decision making improves with pressure to agree.","o":["True","False"],"a":1},{"s":2,"n":77,"q":"A good decision should depend only on intuition.","o":["True","False"],"a":1},{"s":2,"n":78,"q":"Structured thinking means organizing your ideas and steps in a clear, logical order.","o":["True","False"],"a":0},{"s":2,"n":79,"q":"Analysis breaks complex situations into smaller components. This helps you understand what the problem really is, instead of relying on assumptions.","o":["True","False"],"a":0},{"s":2,"n":80,"q":"Solving one symptom of a problem instead of addressing its root cause is an example of tunnel vision.","o":["True","False"],"a":0},{"s":2,"n":81,"q":"In anchoring, you rely too heavily on the first piece of information you receive; the first estimate, price, or idea becomes your reference point, even if it's inaccurate.","o":["True","False"],"a":0},{"s":2,"n":82,"q":"Rejecting a good idea because you feel stressed or overwhelmed at that moment is a common trap of structured thinking.","o":["True","False"],"a":0},{"s":2,"n":83,"q":"Intellectual honesty means pretending to understand something to avoid embarrassment.","o":["True","False"],"a":1},{"s":2,"n":84,"q":"Open-mindedness requires considering ideas that may challenge your beliefs.","o":["True","False"],"a":0},{"s":2,"n":85,"q":"Fair-mindedness allows personal bias to influence decisions.","o":["True","False"],"a":1},{"s":2,"n":86,"q":"Intellectual courage involves avoiding controversial opinions.","o":["True","False"],"a":1},{"s":2,"n":87,"q":"Intellectual perseverance means giving up when a problem becomes difficult.","o":["True","False"],"a":1}];
+const KEY = 'lan112-ct-mock-v1';
+let S = {i:0, a:new Array(Q.length).fill(null), done:false};
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/&lt;u&gt;/g,'<u>').replace(/&lt;\/u&gt;/g,'</u>').replace(/\n/g,'<br>');
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    const r = localStorage.getItem(KEY);
+    if(!r) return;
+    const p = JSON.parse(r);
+    if(p && Array.isArray(p.a) && p.a.length === Q.length){ S = p; }
+  }catch(e){}
+}
+function counts(){
+  let ok=0,bad=0,ans=0;
+  S.a.forEach((x,idx)=>{
+    if(x!==null){ ans++; if(x===Q[idx].a) ok++; else bad++; }
+  });
+  return {ok,bad,ans};
+}
+function renderHeader(){
+  const {ok,bad,ans} = counts();
+  document.getElementById('okc').textContent = ok;
+  document.getElementById('badc').textContent = bad;
+  const pct = ans? Math.round(ok/ans*100):0;
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('pbar').style.width = (ans/Q.length*100) + '%';
+  document.getElementById('left').innerHTML = ans
+    ? ('حليت <span dir="ltr">' + ans + ' / ' + Q.length + '</span>')
+    : 'لسه مابدأتش';
+}
+function partName(s){ return s===1 ? 'الجزء الأول · اختيار من متعدد' : 'الجزء الثاني · صح / غلط'; }
+function renderQ(){
+  const q = Q[S.i];
+  const pick = S.a[S.i];
+  const answered = pick !== null;
+  let h = '';
+  h += '<div class="card">';
+  h += '<div class="badge">'+partName(q.s)+'</div>';
+  h += '<div class="qnum">سؤال '+q.n+' &middot; <span dir="ltr">'+(S.i+1)+' / '+Q.length+'</span></div>';
+  h += '<div class="qtext ltr">'+esc(q.q)+'</div>';
+  q.o.forEach((o,idx)=>{
+    let cls='opt';
+    if(answered){
+      if(idx===q.a) cls+=' ok';
+      else if(idx===pick) cls+=' bad';
+    }
+    h += '<button class="'+cls+'" '+(answered?'disabled':'')+' data-i="'+idx+'">'
+       + '<span class="lt">'+'abcd'[idx]+')</span><span>'+esc(o)+'</span></button>';
+  });
+  if(answered){
+    const right = pick===q.a;
+    h += '<div class="fb '+(right?'ok':'bad')+'">';
+    if(right){ h += '<span class="k">إجابة صحيحة ✓</span>'; }
+    else {
+      h += '<span class="k">إجابة غلط ✗</span><br>الإجابة الصحيحة: ('+'abcd'[q.a]+') '
+         + '<span class="ltr" style="display:inline-block">'+esc(q.o[q.a])+'</span>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  if(answered && S.i < Q.length-1) h += '<div class="hint">دوس «التالي» تكمّل.</div>';
+  document.getElementById('app').innerHTML = h;
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.addEventListener('click',()=>answer(parseInt(b.dataset.i,10)));
+  });
+  renderNav();
+  renderHeader();
+}
+function renderNav(){
+  const answered = S.a[S.i] !== null;
+  let h = '';
+  h += '<button class="nb ghost" id="prev" '+(S.i===0?'disabled':'')+'>السابق</button>';
+  if(!answered){
+    h += '<button class="nb" id="skip">تخطي</button>';
+  } else if(S.i < Q.length-1){
+    h += '<button class="nb primary" id="next">التالي</button>';
+  } else {
+    h += '<button class="nb primary" id="fin">شوف النتيجة</button>';
+  }
+  h += '<button class="nb" id="fin2">النتيجة</button>';
+  document.getElementById('nrow').innerHTML = h;
+  const on=(id,fn)=>{const e=document.getElementById(id); if(e) e.addEventListener('click',fn);};
+  const go=(d)=>{ S.i=Math.max(0,Math.min(Q.length-1,S.i+d)); save(); renderQ(); window.scrollTo(0,0); };
+  on('prev',()=>{ if(S.i>0) go(-1); });
+  on('next',()=>{ if(S.i<Q.length-1) go(1); });
+  on('skip',()=>{ if(S.i<Q.length-1) go(1); else renderResult(); });
+  on('fin',()=>{ S.done=true; save(); renderResult(); });
+  on('fin2',()=>{ S.done=true; save(); renderResult(); });
+}
+function answer(idx){
+  if(S.a[S.i]!==null) return;
+  S.a[S.i] = idx;
+  save();
+  renderQ();
+  const fb = document.querySelector('.fb');
+  if(fb){ const r = fb.getBoundingClientRect();
+    if(r.bottom > window.innerHeight - 70) fb.scrollIntoView({block:'center', behavior:'smooth'}); }
+}
+function renderResult(){
+  const {ok,bad,ans} = counts();
+  const total = Q.length;
+  const pct = Math.round(ok/total*100);
+  let s1=0,s1t=0,s2=0,s2t=0;
+  Q.forEach((q,i)=>{ if(q.s===1){ s1t++; if(S.a[i]===q.a) s1++; } else { s2t++; if(S.a[i]===q.a) s2++; } });
+  let h = '<div class="screen card">';
+  h += '<div class="sub">نتيجتك</div>';
+  h += '<div class="big" dir="ltr">'+ok+' <span style="font-size:20px;color:#9fb0cc">/ '+total+'</span></div>';
+  h += '<div class="sub">'+pct+'% صح &middot; حليت '+ans+' سؤال &middot; سبت '+(total-ans)+'</div>';
+  h += '<div class="grid2">';
+  h += '<div class="stat"><div class="v" dir="ltr">'+s1+' / '+s1t+'</div><div class="l">الجزء الأول</div></div>';
+  h += '<div class="stat"><div class="v" dir="ltr">'+s2+' / '+s2t+'</div><div class="l">الجزء الثاني</div></div>';
+  h += '</div>';
+  const wrong = [];
+  Q.forEach((q,i)=>{ if(S.a[i]!==null && S.a[i]!==q.a) wrong.push({q,i}); });
+  if(wrong.length){
+    h += '<div class="wl"><h3>غلطاتك ('+wrong.length+')</h3>';
+    wrong.forEach(({q,i})=>{
+      h += '<div class="wi"><div class="qn">'+(q.s===1?'الجزء الأول · سؤال ':'الجزء الثاني · سؤال ')+q.n+'</div>';
+      h += '<div class="ltr" style="margin-bottom:6px">'+esc(q.q.length>180? q.q.slice(0,180)+'…' : q.q)+'</div>';
+      h += '<div class="ans">('+'abcd'[q.a]+') '+esc(q.o[q.a])+'</div></div>';
+    });
+    h += '</div>';
+  } else if(ans===total){
+    h += '<div class="fb ok" style="margin-top:14px">كل الإجابات صح. جامد.</div>';
+  }
+  h += '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">';
+  h += '<button class="nb primary" id="again" style="flex:1">حل تاني من الأول</button>';
+  h += '<button class="nb" id="back" style="flex:1">رجوع للأسئلة</button>';
+  h += '</div></div>';
+  document.getElementById('app').innerHTML = h;
+  document.getElementById('nrow').innerHTML = '';
+  document.getElementById('app').scrollIntoView({block:'start'});
+  document.getElementById('again').addEventListener('click',reset);
+  document.getElementById('back').addEventListener('click',()=>{ S.done=false; save(); renderQ(); });
+}
+function reset(){
+  S = {i:0, a:new Array(Q.length).fill(null), done:false};
+  save();
+  window.scrollTo(0,0);
+  renderQ();
+}
+load();
+if(S.done) renderResult(); else renderQ();
+</script>
+</body>
+</html>
